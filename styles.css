@@ -1,0 +1,213 @@
+body {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  color: #333;
+  background-color: #ffffff;
+}
+
+#navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 300px;
+  height: 100%;
+  background-color: #f8f8f8;
+  border-right: 3px solid #004d99;
+  padding: 0;
+  overflow-y: auto;
+}
+
+#navbar header {
+  font-size: 1.6em;
+  font-weight: bold;
+  padding: 20px 15px;
+  text-align: center;
+  color: #004d99;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 0;
+}
+
+.nav-link {
+  display: block;
+  padding: 12px 15px;
+  text-decoration: none;
+  color: #333;
+  border-top: 1px solid #eee;
+}
+
+.nav-link:hover {
+  background-color: #e0e0e0;
+  color: #004d99;
+}
+
+#main-doc {
+  margin-left: 320px;
+  padding: 20px 30px;
+  max-width: 950px;
+}
+
+.title-banner {
+  background-color: #f8f8f8;
+  border: 1px solid #ddd;
+  border-left: 5px solid #004d99;
+  padding: 20px;
+  margin-top: 10px;
+  border-radius: 5px;
+}
+
+.title-banner h1 {
+  margin: 0 0 8px 0;
+  color: #004d99;
+  font-size: 2.1em;
+}
+
+.author-meta {
+  font-size: 0.95em;
+  color: #555;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.main-section header {
+  font-size: 1.9em;
+  font-weight: 700;
+  margin-top: 40px;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #ccc;
+  padding-bottom: 5px;
+  color: #004d99;
+}
+
+h3 {
+  color: #004d99;
+  margin-top: 25px;
+  margin-bottom: 10px;
+  padding: 0 10px;
+}
+
+p {
+  margin-bottom: 20px;
+  padding: 0 10px;
+  text-align: justify;
+}
+
+ul {
+  margin-bottom: 20px;
+  padding-left: 35px;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+.code-block {
+  display: block;
+  white-space: pre-wrap;
+  background-color: #272822;
+  color: #f8f8f2;
+  padding: 15px;
+  margin: 20px 10px;
+  border-radius: 5px;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 0.9em;
+  overflow-x: auto;
+}
+
+img {
+  max-width: 90%;
+  height: auto;
+  display: block;
+  margin: 20px auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid #ddd;
+}
+
+.img-caption {
+  text-align: center;
+  font-size: 0.85em;
+  color: #666;
+  margin-top: -10px;
+  margin-bottom: 20px;
+}
+
+/* Simple Quiz Styling */
+.quiz-box {
+  background-color: #f8f8f8;
+  border: 2px solid #004d99;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 20px 10px;
+}
+
+.quiz-question {
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #ddd;
+}
+
+.quiz-question p {
+  font-weight: bold;
+  padding: 0;
+  margin-bottom: 10px;
+  text-align: left;
+}
+
+.quiz-question label {
+  display: block;
+  margin-bottom: 6px;
+  cursor: pointer;
+}
+
+.quiz-btn {
+  background-color: #004d99;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 1em;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.quiz-btn:hover {
+  background-color: #003366;
+}
+
+#quiz-result {
+  margin-top: 15px;
+  font-weight: bold;
+  font-size: 1.1em;
+  color: #004d99;
+  padding: 0;
+  text-align: left;
+}
+
+@media (max-width: 860px) {
+  #navbar {
+    position: static;
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 3px solid #004d99;
+  }
+
+  #navbar header {
+    font-size: 1.5em;
+    padding: 15px;
+  }
+
+  .nav-link {
+    border-top: none;
+    border-bottom: 1px solid #eee;
+    padding: 8px 15px;
+  }
+
+  #main-doc {
+    margin-left: 0;
+    padding: 15px;
+  }
+}
