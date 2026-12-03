@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Communications Protocols - Josiah Ball</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav id="navbar">
+    <header>Network Protocols</header>
+    <a class="nav-link" href="#Introduction">Introduction</a>
+    <a class="nav-link" href="#TCP_Three-Way_Handshake">TCP Three-Way Handshake</a>
+    <a class="nav-link" href="#Sliding_Window_Protocol">Sliding Window Protocol</a>
+    <a class="nav-link" href="#IPv6">IPv6 Addressing &amp; Routing</a>
+    <a class="nav-link" href="#Knowledge_Check">Knowledge Check Quiz</a>
+    <a class="nav-link" href="#References">References &amp; Citations</a>
+  </nav>
+
+  <main id="main-doc">
+
+    <div class="title-banner" id="Introduction">
+      <h1>Core Data Communications Protocols</h1>
+      <p class="author-meta"><strong>Created by:</strong> Josiah Ball &nbsp;|&nbsp; <strong>Date:</strong> December 2026 &nbsp;|&nbsp; <strong>Course:</strong> Network Architecture &amp; Data Communications</p>
+    </div>
+
+    <section class="main-section">
+      <p>Modern networks rely on standardized rules called protocols so devices can reliably connect, control data flow, and route packets across the globe. This guide breaks down three essential concepts that keep internet traffic moving: establishing reliable connections with the <strong>TCP Three-Way Handshake</strong>, managing efficiency with the <strong>TCP Sliding Window Protocol</strong>, and expanding global addressing with <strong>IPv6</strong>.</p>
+    </section>
+
+    <!-- SECTION 1: TCP THREE-WAY HANDSHAKE -->
+    <section class="main-section" id="TCP_Three-Way_Handshake">
+      <header>TCP Three-Way Handshake</header>
+      <p>TCP stands for Transmission Control Protocol, and it is a reliable and connection-oriented transport protocol. With TCP, data can be delivered successfully and accurately. Because it is so reliable, many everyday applications such as web browsing, email, and FTP use TCP. Before TCP transmits any actual data, it uses a three-way handshake to establish a connection between the client and the server.</p>
+
+      <p>Suppose a person wants to load a web page from a server. Before any web pages can be sent, the TCP connection must be established first through three steps. First, the client sends a <strong>SYN</strong> segment to the server asking for synchronization. This message is basically like saying, "Hey server, can you open a connection for me?" Second, the server sends a <strong>SYN-ACK</strong> (synchronization and acknowledgment) back to the client. Here, the server acknowledges the client's connection request and also asks the client to open a connection back so both sides stay synchronized. Third, the client sends a final <strong>ACK</strong> (acknowledgment) back to the server, and once that is received, the connection is officially established and they can begin talking with each other.</p>
+
+      <img src="https://media.geeksforgeeks.org/wp-content/uploads/20260305124323762979/host_p.webp" alt="TCP Three-Way Handshake Diagram">
+      <div class="img-caption">Figure 1: Client and Server exchanging SYN, SYN-ACK, and ACK segments.</div>
+
+      <p>To keep track of every byte during this handshake, TCP uses sequence numbers. For example, let's say the client sends an initial sequence number of 2000 in its SYN segment. When the server replies with its SYN-ACK, it updates that number by adding 1 (ACK = 2001) to prove it received the client's request, while also sending its own starting sequence number. Once the client receives that SYN-ACK, it registers that the connection tick went up by one and sends its final ACK back to the server to start transferring data.</p>
+
+      <code class="code-block">// TCP 3-Way Handshake Step-by-Step Logic:
+CLIENT.send(SYN, SEQ = 2000);         // "Hey server, open a connection"
+SERVER.send(SYN_ACK, ACK = 2001);     // "Got it, ready on my end too"
+CLIENT.send(ACK);                     // Connection established -> Start data transfer!</code>
+    </section>
+
+    
+    <section class="main-section" id="Sliding_Window_Protocol">
+      <header>Sliding Window Protocol</header>
+      <p>Once a connection is open, waiting for an acknowledgment after every single packet would be way too slow. Instead of always stopping and waiting, TCP operates using a <strong>Sliding Window Protocol</strong> because it is much more efficient. Suppose the window size is 10,000 bytes, and it gets broken up into multiple segments—for example, 10 segments of 1,000 bytes each. Instead of sending one segment and stopping to wait for an acknowledgment, the sender can send multiple segments back-to-back within that window, such as sending the first 3 segments right away.</p>
+
+      <p>After the receiver gets those 3 segments, it sends back an acknowledgment confirming they arrived safely. Once the sender receives that acknowledgment back, it slides its window forward, marking those bytes as confirmed so it can send the next 3,000 bytes (the next 3 segments). Each time a confirmation comes back, both the sender and receiver slide their window over to the next set of segments. In addition, when data is sent over, the header tells the receiver how much data is being sent and what is expected next. If an error happens and a segment gets lost along the way, the receiver knows something is missing and can notify the sender to retransmit what didn't arrive.</p>
+
+      <img src="https://media.geeksforgeeks.org/wp-content/uploads/20250924162716996943/a.webp" alt="Sliding Window Protocol Diagram">
+      <div class="img-caption">Figure 2: Sender sliding the window forward as frames/segments are acknowledged.</div>
+
+      <h3>Error Recovery Methods</h3>
+      <p>When a frame or segment is lost or damaged inside a sliding window, networks generally handle retransmissions in one of two ways:</p>
+      <ul>
+        <li><strong>Go-Back-N ARQ:</strong> The sender can send multiple frames before receiving acknowledgments. If a frame is lost or damaged, that frame and all following frames in the current window are retransmitted.</li>
+        <li><strong>Selective Repeat ARQ:</strong> The sender can send multiple frames before receiving acknowledgments. If a frame is lost or damaged, only that specific frame is retransmitted, saving bandwidth.</li>
+      </ul>
+
+    <section class="main-section" id="IPv6">
+      <header>IPv6 (Internet Protocol Version 6)</header>
+      <p>The Internet Protocol (IP) is the main set of rules that governs the transmission of data between devices across separate networks. It has two main jobs, and both work just like a postal mail system. First is <strong>addressing hosts</strong>. Imagine if everyone on Earth made up their own way to mail a package—like hiding the return address inside the box or mailing six copies to an entire city block hoping one reaches the right house. That would create massive overhead and inefficiency. IP dictates a clean header format on every packet, just like a standard shipping label on a package, with the data payload nested inside. Second is <strong>routing</strong>, which means selecting the best path across network boundaries. Routers act like sorting hubs: if a packet is heading from the US West Coast to France and hits a hub in Chicago, routers forward it through New York to Paris instead of taking random detours through Brisbane, Moscow, and Toronto.</p>
+
+      <p>For decades, the internet ran on IPv4, which was designed in the late 1970s before smartphones, smart TVs, and billions of connected devices existed. The biggest limitation of IPv4 is that it only has about 4.3 billion possible addresses, so we simply started running out of addresses as more devices came online. That is the main reason <strong>IPv6</strong> was created. IPv6 uses a 128-bit hexadecimal format that provides roughly <strong>340 undecillion</strong> (a trillion, trillion, trillion) possible addresses—enough for every person on Earth to have billions of devices.</p>
+
+      <img src="https://media.geeksforgeeks.org/wp-content/uploads/20251001101428688437/abcd_ef01_2345_6789_abcd_b201_5482_d023.webp" alt="IPv6 Hexadecimal Address Structure">
+      <div class="img-caption">Figure 3: Structure of a 128-bit IPv6 hexadecimal address.</div>
+
+      <p>To stretch IPv4 addresses, networks relied heavily on Network Address Translation (NAT), which works like apartment numbers. Two separate apartment buildings can both have an Apartment 804, just like your home PC and work PC can both use private <code>192.168.x.x</code> addresses behind different public street addresses. While NAT works, it adds performance overhead, complicates peer-to-peer connections, and interferes with end-to-end encryption tools like IPsec. IPv6 eliminates the need for NAT, streamlines the packet header by cutting out unnecessary fields, and allows devices to auto-configure their own addresses without always relying on a DHCP server.</p>
+
+      <p>The biggest hurdle to adopting IPv6 has been compatibility. Because IPv6 is not directly backwards-compatible with IPv4-only hardware, networks have to run dual-stack systems or translation tools during the transition. Modern phones and PC operating systems have supported IPv6 for years, meaning the slowdown mostly comes down to Internet Service Providers (ISPs) avoiding the cost of upgrading older infrastructure and moving away from carrier-grade NAT setups.</p>
+
+      <code class="code-block">// IPv4 vs. IPv6 Quick Comparison:
+IPv4: 32-bit decimal   -> ~4.3 Billion addresses   (Requires NAT to share IPs)
+IPv6: 128-bit hex      -> ~340 Undecillion addresses (Direct end-to-end addressing)</code>
+    </section>
+
+    <!-- SECTION 4: INTERACTIVE QUIZ -->
+    <section class="main-section" id="Knowledge_Check">
+      <header>Knowledge Check Quiz</header>
+      <p>Test your understanding of the three protocols covered above. Select an answer for each question and click <strong>Check Answers</strong>.</p>
+
+      <div class="quiz-box">
+        <div class="quiz-question">
+          <p>1. In a TCP Three-Way Handshake, if the client sends a SYN with a sequence number of 2000, what acknowledgment number does the server send back in its SYN-ACK?</p>
+          <label><input type="radio" name="q1" value="a"> 2000</label>
+          <label><input type="radio" name="q1" value="b"> 2001</label>
+          <label><input type="radio" name="q1" value="c"> 1999</label>
+        </div>
+
+        <div class="quiz-question">
+          <p>2. Why is the TCP Sliding Window Protocol more efficient than stop-and-wait transmission?</p>
+          <label><input type="radio" name="q2" value="a"> It lets the sender transmit multiple segments before waiting for an acknowledgment.</label>
+          <label><input type="radio" name="q2" value="b"> It skips error checking completely so packets arrive faster.</label>
+          <label><input type="radio" name="q2" value="c"> It reduces the window size to 1 byte per connection.</label>
+        </div>
+
+        <div class="quiz-question">
+          <p>3. In Selective Repeat ARQ, what happens when a single frame is lost or damaged?</p>
+          <label><input type="radio" name="q3" value="a"> The entire connection is closed and restarted.</label>
+          <label><input type="radio" name="q3" value="b"> That frame and every frame sent after it are retransmitted.</label>
+          <label><input type="radio" name="q3" value="c"> Only that specific missing frame is retransmitted.</label>
+        </div>
+
+        <div class="quiz-question">
+          <p>4. What was the primary reason IPv6 was created to replace IPv4?</p>
+          <label><input type="radio" name="q4" value="a"> IPv4 ran out of its ~4.3 billion addresses, whereas IPv6 provides 340 undecillion addresses.</label>
+          <label><input type="radio" name="q4" value="b"> IPv4 could not route packets across routers.</label>
+          <label><input type="radio" name="q4" value="c"> IPv6 uses shorter 16-bit addresses to save memory.</label>
+        </div>
+
+        <button class="quiz-btn" onclick="gradeQuiz()">Check Answers</button>
+        <p id="quiz-result"></p>
+      </div>
+    </section>
+
+    <!-- SECTION 5: REFERENCES -->
+    <section class="main-section" id="References">
+      <header>References &amp; Citations</header>
+      <ul>
+        <li>GeeksforGeeks. (n.d.). <em>TCP 3-Way Handshake Process</em>. Retrieved December 2026, from <a href="https://www.geeksforgeeks.org/computer-networks/tcp-3-way-handshake-process/" target="_blank">https://www.geeksforgeeks.org/computer-networks/tcp-3-way-handshake-process/</a></li>
+        <li>GeeksforGeeks. (n.d.). <em>Sliding Window Protocol Set 1 (Sender Side)</em>. Retrieved December 2026, from <a href="https://www.geeksforgeeks.org/computer-networks/sliding-window-protocol-set-1/" target="_blank">https://www.geeksforgeeks.org/computer-networks/sliding-window-protocol-set-1/</a></li>
+        <li>GeeksforGeeks. (n.d.). <em>Internet Protocol Version 6 (IPv6)</em>. Retrieved December 2026, from <a href="https://www.geeksforgeeks.org/computer-networks/internet-protocol-version-6-ipv6/" target="_blank">https://www.geeksforgeeks.org/computer-networks/internet-protocol-version-6-ipv6/</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <script>
+    function gradeQuiz() {
+      const answers = {
+        q1: 'b',
+        q2: 'a',
+        q3: 'c',
+        q4: 'a'
+      };
+
+      let score = 0;
+      let total = 4;
+
+      for (let key in answers) {
+        const selected = document.querySelector('input[name="' + key + '"]:checked');
+        if (selected && selected.value === answers[key]) {
+          score++;
+        }
+      }
+
+      const resultText = document.getElementById('quiz-result');
+      if (score === total) {
+        resultText.textContent = "Score: " + score + "/" + total + " — Great job! You nailed all four questions.";
+      } else {
+        resultText.textContent = "Score: " + score + "/" + total + " — Review the sections above and try again!";
+      }
+    }
+  </script>
+
+</body>
+</html>
